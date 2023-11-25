@@ -33,5 +33,23 @@
 * DELETE -> Delete a data
 * PATCH -> Update only one property of a data
 
+## Route & Controller:
+
+**Route: Route is the address by which we can navigate to an action.**
+
+### Controller:
+
+**Controller is the place where we store all of the action method. A controller can have different kind of action method.**
+
+
+
+
+
+
+
+
+
+
+
 
 
