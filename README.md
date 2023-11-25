@@ -9,3 +9,21 @@
 **Now just make it as same as it is and click create**
 
 ![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/ddd7c6b0-5946-4ef2-b778-bcb0e980b45e)
+
+
+# Section 2:
+
+### LaunchSettings.json:
+
+**All kinds of profile addresses are being kept here.**
+
+### appSettings.json:
+
+**connestionString and environment specific variable are being stored in appSettings.json**
+
+### Program.cs: 
+
+**inside Program.cs Dependency Injection and all of the services (builder.Services.AddSwaggerGen();), and all of the middlewares(ex. app.UseAuthorization();) are being stored and also it is the main file which is starting point.**
+
+
+
