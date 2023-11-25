@@ -25,5 +25,13 @@
 
 **inside Program.cs Dependency Injection and all of the services (builder.Services.AddSwaggerGen();), and all of the middlewares(ex. app.UseAuthorization();) are being stored and also it is the main file which is starting point.**
 
+## HTTP Verbs:
+
+* GET -> get all or individual data
+* POST -> Create a data
+* PUT -> Update a data
+* DELETE -> Delete a data
+* PATCH -> Update only one property of a data
+
 
 
