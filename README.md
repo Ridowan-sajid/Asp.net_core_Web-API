@@ -41,11 +41,7 @@
 
 **Controller is the place where we store all of the action method. A controller can have different kind of action method.**
 
-
-
-
-
-
+**An example of Get Action Method**
 
 
 
