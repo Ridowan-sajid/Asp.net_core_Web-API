@@ -26,12 +26,12 @@
 **inside Program.cs Dependency Injection and all of the services (builder.Services.AddSwaggerGen();), and all of the middlewares(ex. app.UseAuthorization();) are being stored and also it is the main file which is starting point.**
 
 ## HTTP Verbs:
-
-* GET -> get all or individual data
-* POST -> Create a data
-* PUT -> Update a data
-* DELETE -> Delete a data
-* PATCH -> Update only one property of a data
+        
+* GET -> get all or individual data ->[HttpGet]
+* POST -> Create a data -> [HttpPost]
+* PUT -> Update a data -> [HttpPut]
+* DELETE -> Delete a data -> [HttpDelete]
+* PATCH -> Update only one property of a data -> [HttpPatch]
 
 ## Route & Controller:
 
@@ -43,7 +43,9 @@
 
 **An example of Get Action Method**
 
+![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/3a3e92bc-b048-4f4d-ba89-3cdb5b5145ef)
 
+**With this action method we are getting all of the student list.**
 
 
 
