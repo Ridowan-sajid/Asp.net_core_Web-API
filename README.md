@@ -57,7 +57,19 @@
 
 ![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/af19dcdd-ca9b-4bb2-a40e-5727e0242ec0)
 
-**To do this, First we need to Create a Folder called Models inside Projects.**
+**To do this, First we need to Create a Folder called Models inside Projects. Inside the Models Folder we may create another folder called Domain. Inside Domain(If created) we will add all of our model.**
+
+**Difficulty.cs**
+![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/069ce76f-eb04-4957-8a1e-ff8bf82f31ed)
+
+**Code of thid model:**
+
+        public class Difficulty
+            {
+                public Guid Id { get; set; }
+                public string Name { get; set; }
+            }
+
 
 
 
