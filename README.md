@@ -107,11 +107,17 @@
     }
 
 
-**N:B: In Walk class we are noticing two extra thing Region and Difficulty. In our database a Walk can have a region and a Difficulty.**
+**N:B: In Walk class we are noticing two extra property Region and Difficulty. In our database a Walk can have a region and a Difficulty.**
 **That means Walk, Region and Difficulty are connected by One to one Relationship.**
 
-### Download required package from nuget package manager:
+### Download -> required package from nuget package manager:
 
+**Now need to download two package for doing EF core work:**
+
+* Microsoft.EntityFrameworkCore.SqlServer
+* Microsoft.EntityFrameworkCore.Tools
+
+**How to download? Follow the given screen shot**
 
 ![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/b3c0992b-a589-45c6-9172-1e05c3dd5a46)
 
