@@ -162,7 +162,7 @@
 * **DI built into ASP.NET Core**
 * **DI container is responsible for creating and managing instances.**
 
-**To add DbContext file with DI, we need to add as a service in Program.cs**
+**To add DbContext file to use DI, we need to add as a service in Program.cs**
 
         builder.Services.AddDbContext<ApplicationDbContext>(options =>
         options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
