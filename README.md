@@ -129,5 +129,15 @@
 
 
 
+### DbContext class
+
+* **Maintaining Connection to Db**
+* **Track Changes**
+* **Perform CRUD Operation.**
+* **Bridge between DOmain Models and the database.**
+
+
+
+
 
 
