@@ -60,6 +60,7 @@
 **To do this, First we need to Create a Folder called Models inside Projects. Inside the Models Folder we may create another folder called Domain. Inside Domain(If created) we will add all of our model.**
 
 **Difficulty.cs**
+
 ![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/48a8ec95-f7c3-4185-b1d5-ab272d3dab29)
 
 **Code of thid model:**
