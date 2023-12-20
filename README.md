@@ -191,4 +191,4 @@
         update-database
 
 
-**Now youre created all tables are being stored in database. TEHEE**
+**Now your created all tables are being added in database. TEHEE**
