@@ -142,6 +142,18 @@
 
 ![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/aae40c1e-b74c-4e54-ba16-c7223eb7c7ee)
 
+### Connection String
+
+**Need to add a connection string which help us to talk with desired database. In the connection string we need to specifiy server name, database name etc.**
+
+        "ConnectionStrings": {
+            "DefaultConnection": "Server=FRAGILE;Database=NZWalks;Trusted_Connection=True;TrustServerCertificate=True;"
+        
+          }
+
+**Need to add this connection string inside "appsettings.json". Just follow screen shot given below.**
+
+![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/2606a3b8-a7ff-4c9f-86e0-baf01bac9ef3)
 
 
 
