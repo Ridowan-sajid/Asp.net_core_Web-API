@@ -49,7 +49,7 @@
 
 ## Database & Model(CF Approach)
 
-**Model are table in database. By creating Model we can create table in database this method is also called Code First Approach.**
+**Model are table in database. By creating Model we can create table in database, this method is also called Code First Approach.**
 
 **Let's create a database by ourself to know more.**
 
@@ -57,7 +57,7 @@
 
 ![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/af19dcdd-ca9b-4bb2-a40e-5727e0242ec0)
 
-
+**To do this, First we need to Create a Folder called Models inside Projects.**
 
 
 
