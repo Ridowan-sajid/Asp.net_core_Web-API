@@ -60,7 +60,7 @@
 **To do this, First we need to Create a Folder called Models inside Projects. Inside the Models Folder we may create another folder called Domain. Inside Domain(If created) we will add all of our model.**
 
 **Difficulty.cs**
-![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/069ce76f-eb04-4957-8a1e-ff8bf82f31ed)
+![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/48a8ec95-f7c3-4185-b1d5-ab272d3dab29)
 
 **Code of thid model:**
 
@@ -70,8 +70,45 @@
                 public string Name { get; set; }
             }
 
+**Region.cs**
+
+![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/21b5ba66-5824-45f7-97b9-23b96b630bcf)
+
+**Code of this model:**
+
+    public class Region
+    {
+        public Guid Id { get; set; }
+        public string Code { get; set; }
+        public string Name { get; set; }
+        public string? RegionImgUrl { get; set; }
+    }
+
+**N:B: ? sign for RegionImgUrl is given as make it nullable value**
+
+**Walk.cs**
+
+![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/cd5c270e-708a-4697-b001-a7cb3dd3cbb2)
+
+**Code of this model:**
+    
+    public class Walk
+    {
+        public Guid Id { get; set; }
+        public string Name { get; set; }
+        public string Description{ get; set; }
+        public double LengthInKm{ get; set; }
+        public string WalkImgUrl{ get; set; }
+        public Guid RegionId{ get; set; }
+        public Guid DifficultyId{ get; set; }
+
+        public Region Region { get; set; }
+        public Difficulty Difficulty { get; set; }
+    }
 
 
+**N:B: In Walk class we are noticing two extra thing Region and Difficulty. In our database a Walk can have a region and a Difficulty.**
+**That means Walk, Region and Difficulty are connected by One to one Relationship.**
 
 
 
