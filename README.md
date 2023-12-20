@@ -156,5 +156,27 @@
 ![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/2606a3b8-a7ff-4c9f-86e0-baf01bac9ef3)
 
 
+### Dependency Injection
+
+* **Design pattern to increase maintainability, testability**
+* **DI built into ASP.NET Core**
+* **DI container is responsible for creating and managing instances.**
+
+**To add DbContext file with DI, we need to add as a service in Program.cs**
+
+        builder.Services.AddDbContext<ApplicationDbContext>(options =>
+        options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+
+**N:B: We get "DefaultConnection" from appsettings.json(with this name we set the connection string)**
+
+**Any confusion? Just follow the screen shot given below:**
+
+![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/6865baed-133f-4d1e-ab77-eee5b74909c4)
+
+**After this we can call DbContext with the help of Dependency Injection.**
+
+
+
 
 
