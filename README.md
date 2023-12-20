@@ -176,7 +176,19 @@
 
 **After this we can call DbContext with the help of Dependency Injection.**
 
+### Run Migration:
+
+**Now need to run migration command so that our created model are being added in dataase.**
+
+**Open the console by following the given screen shot**
+
+![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/15d698b8-d0a1-4c7d-b777-3efe2b5f7b33)
+
+**Now run two commands:**
+
+        add-migration "any comment"
+        
+        update-database
 
 
-
-
+**Now youre created all tables are being stored in database. TEHEE**
