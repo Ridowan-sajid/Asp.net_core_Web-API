@@ -47,6 +47,18 @@
 
 **With this action method we are getting all of the student list.**
 
+## Database & Model(CF Approach)
+
+**Model are table in database. By creating Model we can create table in database this method is also called Code First Approach.**
+
+**Let's create a database by ourself to know more.**
+
+**There is a design below the text. Let's create a database based on this.**
+
+![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/af19dcdd-ca9b-4bb2-a40e-5727e0242ec0)
+
+
+
 
 
 
