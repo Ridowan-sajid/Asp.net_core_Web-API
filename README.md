@@ -136,6 +136,10 @@
 * **Perform CRUD Operation.**
 * **Bridge between DOmain Models and the database.**
 
+**To create a DbContext class we need to create a DbContext File inside project. Follow the screen shot given below**
+**Then we need to add all of the models here in this dbContext file to generate in database.**
+
+![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/aae40c1e-b74c-4e54-ba16-c7223eb7c7ee)
 
 
 
