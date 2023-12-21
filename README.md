@@ -248,6 +248,8 @@
 
 ## DTO - Data Transfer Objects
 
+**Users only can be interracted with DTOs.**
+
 * **Used to transfer data between different layers.**
 * **Typically contain a subset of the properties in the domain model.**
 * **For example transferring data over a network.**
