@@ -192,3 +192,14 @@
 
 
 **Now your created all tables are being added in database. TEHEE**
+
+
+### Action Method
+
+
+
+
+
+
+
+
