@@ -246,12 +246,19 @@
             }
         }
 
-## DTO
+## DTO - Data Transfer Objects
 
 * **Used to transfer data between different layers.**
 * **Typically contain a subset of the properties in the domain model.**
 * **For example transferring data over a network.**
 
+
+### Advantage of DTOs
+
+* **Separations of concerns**
+* **Performance**
+* **Security**
+* **Versioning**
 
 
 
