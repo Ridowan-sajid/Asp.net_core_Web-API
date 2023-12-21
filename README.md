@@ -196,7 +196,54 @@
 
 ### Action Method
 
+**Now let's see, is database working fine or not!**
+**Let's create a controller and try to fetch data from database.**
 
+        ﻿using Microsoft.AspNetCore.Http;
+        using Microsoft.AspNetCore.Mvc;
+        using NZWalks.API.Models.Domain;
+        using NZWalks.API.Models.DTO;
+        
+        namespace NZWalks.API.Controllers
+        {
+            [Route("api/[controller]")]
+            [ApiController]
+            public class RegionsController : ControllerBase
+            {
+                private readonly ApplicationDbContext _context;
+                public RegionsController(ApplicationDbContext context)
+                {
+                    _context = context;
+                }
+        
+                //Get all region
+                [HttpGet]
+                public IActionResult GetAll()
+                {
+                    var regions = _context.Regions.ToList();
+        
+                    if (regions == null)
+                    {
+                        return NotFound();
+                    }      
+        
+                    return Ok(regions);
+                }
+        
+                //Get single region
+                [HttpGet("{id}")]
+                public IActionResult GetById([FromRoute] Guid id)
+                {
+                    var regions = _context.Regions.Where(e => e.Id == id).FirstOrDefault();
+                    if (regions == null)
+                    {
+                        return NotFound();
+                    }
+
+                    return Ok(regions);
+                }
+            }
+        }
 
 
 
