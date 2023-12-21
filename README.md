@@ -268,6 +268,22 @@
 
 **For this we need to add a DTO Model**
 
+***Now First we need to create a DTO folder inside Models Folder -> RegionDto.cs***
+
+
+        ﻿namespace NZWalks.API.Models.DTO
+        {
+            public class RegionDto
+            {
+                public Guid Id { get; set; }
+                public string Code { get; set; }
+                public string Name { get; set; }
+                public string RegionImgUrl { get; set; }
+            }
+        }
+
+***Now Secondly we need to update controller***
+
         using Microsoft.AspNetCore.Http;
         using Microsoft.AspNetCore.Mvc;
         using NZWalks.API.Models.Domain;
