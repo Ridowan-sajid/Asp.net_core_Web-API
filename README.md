@@ -255,8 +255,8 @@
 
 ### Advantage of DTOs
 
-* **Separations of concerns**
-* **Performance**
+* **Separations of concerns: It makes loose couple**
+* **Performance: Through DTO we can get speceific property from client which give us the more performance(Though we don't need to get all property from user)**
 * **Security**
 * **Versioning**
 
