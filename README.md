@@ -264,4 +264,74 @@
 **From now Users only can be interracted with DTOs. We won't give the access of Main/Domain Models to the users**
 
 
+**Now Let's add the dto in our previous controller:**
+
+        using Microsoft.AspNetCore.Http;
+        using Microsoft.AspNetCore.Mvc;
+        using NZWalks.API.Models.Domain;
+        using NZWalks.API.Models.DTO;
+        
+        namespace NZWalks.API.Controllers
+        {
+            [Route("api/[controller]")]
+            [ApiController]
+            public class RegionsController : ControllerBase
+            {
+                private readonly ApplicationDbContext _context;
+                public RegionsController(ApplicationDbContext context)
+                {
+                    _context = context;
+                }
+        
+                //Get all region
+                [HttpGet]
+                public IActionResult GetAll()
+                {
+                    var regions = _context.Regions.ToList();
+        
+                    if (regions == null)
+                    {
+                        return NotFound();
+                    }
+        
+                    var regionsDto = new List<RegionDto>();
+                    foreach (var region in regions)
+                    {
+                        regionsDto.Add(new RegionDto() {
+                            Id = region.Id,
+                            Name = region.Name,
+                            Code = region.Code,
+                            RegionImgUrl = region.RegionImgUrl
+                        });
+                    }
+        
+        
+                    return Ok(regionsDto);
+                }
+        
+                //Get single region
+                [HttpGet("{id}")]
+                public IActionResult GetById([FromRoute] Guid id)
+                {
+                    var regions = _context.Regions.Where(e => e.Id == id).FirstOrDefault();
+                    if (regions == null)
+                    {
+                        return NotFound();
+                    }
+        
+                    var regionDto = new RegionDto()
+                    {
+                        Id = regions.Id,
+                        Name = regions.Name,
+                        Code = regions.Code,
+                        RegionImgUrl = regions.RegionImgUrl
+                    };
+        
+                    return Ok(regionDto);
+                }
+            }
+        }
+
+
+
 
