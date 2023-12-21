@@ -193,8 +193,9 @@
 
 **Now your created all tables are being added in database. TEHEE**
 
+# Section 3
 
-### Action Method
+## Action Method
 
 **Now let's see, is database working fine or not!**
 **Let's create a controller and try to fetch data from database.**
@@ -244,6 +245,12 @@
                 }
             }
         }
+
+## DTO
+
+* **Used to transfer data between different layers.**
+* **Typically contain a subset of the properties in the domain model.**
+* **For example transferring data over a network.**
 
 
 
