@@ -266,6 +266,8 @@
 
 **Now Let's add the dto in our previous controller:**
 
+**For this we need to add a DTO Model**
+
         using Microsoft.AspNetCore.Http;
         using Microsoft.AspNetCore.Mvc;
         using NZWalks.API.Models.Domain;
