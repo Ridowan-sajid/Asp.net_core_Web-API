@@ -361,7 +361,7 @@
 ## Asynchronous
 
 **In asp.net core when we try fetch or do any type of operation with EF core. All of the operations are being ran one by one(synchronously).**
-**In here there is one problem if any ef core operation required a lit if time then the whole application gonna stuck on that operation which is not a good way to do.**
+**In here there is one problem if any EF Core operation required a lil bit of time then the whole application gonna stuck on that operation which is not a good way to do.**
 
 **To solve this we can make all of the Action method asynchronous and will add await keyword with all of the operation.**
 
@@ -512,5 +512,25 @@
             }
         }
 
-* **In asynchronous Action method will return a Task. So we had to wrapped our return method with Task.**
-* **All of the operation has a specefic Async way to do operation except Remvove. Remove operation done in synchronous way.**
+* **In asynchronous Action method, will return a Task. So we need to wrapped our return type with Task.**
+* **All of the EF Core operation has many specefic Async function to do operation except Remvove. Remove operation has no async function.**
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
