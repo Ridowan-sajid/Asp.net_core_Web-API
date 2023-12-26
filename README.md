@@ -248,6 +248,9 @@
 
 ## DTO - Data Transfer Objects
 
+![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/fbcbcf9d-1d13-4564-ab31-82953a974ddb)
+
+
 * **Used to transfer data between different layers.**
 * **Typically contain a subset of the properties in the domain model.**
 * **For example transferring data over a network.**
@@ -359,6 +362,9 @@
 
 
 ## Asynchronous
+
+![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/5b4da2e6-daa1-4f85-ad79-7d757f12867b)
+
 
 **In asp.net core when we try fetch or do any type of operation with EF core. All of the operations are being ran one by one(synchronously).**
 **In here there is one problem if any EF Core operation required a lil bit of time then the whole application gonna stuck on that operation which is not a good way to do.**
@@ -516,6 +522,9 @@
 * **All of the EF Core operation has many specefic Async function to do operation except Remvove. Remove operation has no async function.**
 
 
+## Respository Pattern:
+
+![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/346fd134-e4a6-43de-a42b-9a935ca04093)
 
 
 
