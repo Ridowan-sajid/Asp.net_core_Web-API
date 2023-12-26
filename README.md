@@ -270,7 +270,9 @@
 
 ***Now First we need to create a DTO folder inside Models Folder -> RegionDto.cs***
 
+![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/4eed9f09-e643-4297-8776-84c4be8864c6)
 
+**Code:**
         ﻿namespace NZWalks.API.Models.DTO
         {
             public class RegionDto
