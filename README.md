@@ -526,9 +526,12 @@
 
 ![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/346fd134-e4a6-43de-a42b-9a935ca04093)
 
+![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/468c630e-5517-4e63-97a3-3c1bc4d3625c)
 
 
+**Without Repository Pattern Controller are talked with database directly but after Adding Repository pattern, Repository talked with database through dbContext. Controller accessing those data from Repository. Controller don't know from where Repository are getting all of the data. Controller don't know anything about database or behind the scene what's going on.**
 
+**So, Repository Pattern gives us a middle layer to protect data from Controller to access directly.**
 
 
 
