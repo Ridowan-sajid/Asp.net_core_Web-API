@@ -531,6 +531,8 @@
 
 **Without Repository Pattern Controller are talked with database directly but after Adding Repository pattern, Repository talked with database through dbContext. Controller accessing those data from Repository. Controller don't know from where Repository are getting all of the data. Controller don't know anything about database or behind the scene what's going on.**
 
+**The repository pattern is used to create an abstraction layer between the data access layer and the business layer of an application.**
+
 **So, Repository Pattern gives us a middle layer to protect data from Controller to access directly.**
 
 
