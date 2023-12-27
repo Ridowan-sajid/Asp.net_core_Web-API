@@ -519,7 +519,7 @@
         }
 
 * **In asynchronous Action method, will return a Task. So we need to wrapped our return type with Task.**
-* **All of the EF Core operation has many specefic Async function to do operation except Remvove. Remove operation has no async function.**
+* **All of the EF Core operation has each of specefic Async function to do operation except Remvove. Remove operation has no async function.**
 
 
 ## Respository Pattern:
