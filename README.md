@@ -646,9 +646,155 @@
             }
         }
 
+**Now, We can only access the IRegionRepository not the actual implementation file RegionRepository.**
+
+**Now We need to add the service in Program.cs file. So, that we can use the Interface as a implmented class by DEPENDENCY INJECTION.**
+
+**We need to add this line in Program.cs**
+
+        builder.Services.AddScoped<IRegionRepository, RegionRepository>();
+        
+**Don't get hyper, just follow the screen shot given below.**
+        
+![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/756c542e-4f72-4c2d-a759-ed001601ab98)
 
 
+**In here Scoped is a lifeCycle function. We will discuss about it later.**
 
+**After adding as service in Program.cs, Now we can access it from any Controller.**
 
+**Let's use IRegionRepository in RegionController.**
 
+![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/51d51fa9-a0bf-4ace-8999-3b81f0083d89)
 
+**Code**
+        
+        using Microsoft.AspNetCore.Mvc;
+        using NZWalks.API.Models.Domain;
+        using NZWalks.API.Models.DTO;
+        using NZWalks.API.Repositories.Interfaces;
+        
+        namespace NZWalks.API.Controllers
+        {
+            [Route("api/[controller]")]
+            [ApiController]
+            public class RegionsController : ControllerBase
+            {
+                private readonly IRegionRepository _regionRepository;
+                public RegionsController(IRegionRepository regionRepository)
+                {
+                    _regionRepository = regionRepository;
+                }
+        
+                //Create Region
+                [HttpPost]
+                public async Task<IActionResult> Create([FromForm] AddRegionDto addRegionDto)
+                {
+                    var region = new Region() {
+                        Name = addRegionDto.Name,
+                        Code = addRegionDto.Code,
+                        RegionImgUrl = addRegionDto.RegionImgUrl,
+                    };
+        
+                    region=await _regionRepository.CreateAsync(region);
+        
+                    var regionDto = new RegionDto()
+                    {
+                        Id = region.Id,
+                        Name = region.Name,
+                        Code = region.Code,
+                        RegionImgUrl = region.RegionImgUrl,
+                    };
+        
+                    return CreatedAtAction(nameof(GetById), new { id = regionDto.Id }, regionDto);
+                }
+        
+                //Get all region
+                [HttpGet]
+                public async Task<IActionResult> GetAll()
+                {
+                    var regions = await _regionRepository.GetRegionsAsync();
+        
+                    if (regions == null)
+                    {
+                        return NotFound();
+                    }
+        
+                    var regionsDto = new List<RegionDto>();
+                    foreach (var region in regions)
+                    {
+                        regionsDto.Add(new RegionDto() {
+                            Id = region.Id,
+                            Name = region.Name,
+                            Code = region.Code,
+                            RegionImgUrl = region.RegionImgUrl
+                        });
+                    }
+        
+        
+                    return Ok(regionsDto);
+                }
+        
+                //Get single region
+                [HttpGet("{id}")]
+                public async Task<IActionResult> GetById([FromRoute] Guid id)
+                {
+                    var regions = await _regionRepository.GetRegionByIdAsync(id);
+                    if (regions == null)
+                    {
+                        return NotFound();
+                    }
+        
+                    var regionDto = new RegionDto()
+                    {
+                        Id = regions.Id,
+                        Name = regions.Name,
+                        Code = regions.Code,
+                        RegionImgUrl = regions.RegionImgUrl
+                    };
+        
+                    return Ok(regionDto);
+                }
+        
+                //Update Region
+                [HttpPut("{id:Guid}")]
+                public async Task<IActionResult> Update([FromRoute]Guid id,[FromBody] AddRegionDto addRegionDto)
+                {
+                    var region = new Region()
+                    {
+                        Name = addRegionDto.Name,
+                        Code = addRegionDto.Code,
+                        RegionImgUrl = addRegionDto.RegionImgUrl
+                    };
+        
+                    var regionModel=await _regionRepository.UpdateAsync(id, region);
+        
+        
+                    var regionDto = new RegionDto()
+                    {
+                        Id= regionModel.Id,
+                        Name = regionModel.Name,
+                        Code = regionModel.Code,
+                        RegionImgUrl = regionModel.RegionImgUrl
+                    };
+        
+                    return Ok(regionDto);
+                }
+        
+        
+                //Delete region
+                [HttpDelete("{id:Guid}")]
+                public async Task<IActionResult> DeleteById([FromRoute] Guid id)
+                {
+                    var region = await _regionRepository.DeleteByIdAsync(id);
+                    if(region == null)
+                    {
+                        return NotFound();
+                    }
+        
+                    return Ok("Deleted");
+                }
+            }
+        }
+        
+        
