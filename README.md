@@ -819,13 +819,18 @@
 ![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/3058f2de-fa21-4290-9e6e-562cdeabf8ed)
 
 
-**Now we need to introduce this AutoMapperProfiles to our application. To do that we need to add in Program.cs like the way showed in ss which is given below.**
+**Now we need to introduce this AutoMapperProfiles to our application. To do that we need to add in Program.cs like the way showed in ss given below.**
 
 ![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/325f437d-de8f-49bb-b7ba-95c4b468714a)
 
 
+**Now let's add in our controller and use this map.**
 
+![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/7f64f353-505a-4392-8ee5-ed7d2f607184)
 
+**we are mapping regionsDomain to List<RegionDto>**
+
+![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/52c397dd-19f4-4cb0-9d88-4fb2a4ee8c80)
 
 
 
