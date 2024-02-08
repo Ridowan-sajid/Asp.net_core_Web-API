@@ -828,7 +828,7 @@
 
 ![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/7f64f353-505a-4392-8ee5-ed7d2f607184)
 
-**we are mapping regionsDomain to List<RegionDto>**
+**we are mapping regionsDomain to List of RegionDto**
 
 ![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/52c397dd-19f4-4cb0-9d88-4fb2a4ee8c80)
 
