@@ -832,8 +832,13 @@
 
 ![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/52c397dd-19f4-4cb0-9d88-4fb2a4ee8c80)
 
+# Section 4
 
+## Seeding Data
 
+**First let's learn how to open c# interactive window. In this interactive window we can write plain c# code.**
+
+![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/5dcbd3fb-0a2f-4bf0-a15e-9e38a19ebd66)
 
 
 
