@@ -841,7 +841,7 @@
 ![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/5dcbd3fb-0a2f-4bf0-a15e-9e38a19ebd66)
 
 
-**In our future we may need to generate Guid by ourself for testing purpose.**
+**In our future we may need to generate Guid by ourself for testing purpose. How ? paste the code from given below**
 
         Guid.NewGuid()
 
