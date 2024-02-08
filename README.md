@@ -891,3 +891,19 @@
                 }
             }
         }
+
+
+
+**Next need to add these as migration. So, run these two commands:**
+
+        Add-Migration "Difficulty Seed Added"
+
+        Update-Database
+
+
+
+
+
+
+
+        
