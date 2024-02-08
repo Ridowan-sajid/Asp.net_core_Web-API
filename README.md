@@ -797,4 +797,13 @@
             }
         }
         
-        
+## Auto Mapper
+
+![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/6ce43e77-389e-4b25-9055-43b54768a856)
+
+### First We need to download the Auto Mapper from Nugget Package Manager.
+
+![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/2f7398aa-1183-4e6c-8466-c737bd951378)
+
+**After downloading this create folder in base project called "Mappings" (It is not mandatory to create a folder called "Mappings". Just for our own good we did it)**
+ 
