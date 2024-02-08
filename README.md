@@ -808,14 +808,16 @@
 ![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/dc4ebe0b-89cf-4a3f-9f49-5f782b618476)
 
 
-**After downloading this create folder in base project called "Mappings" (It is not mandatory to create a folder called "Mappings". Just for our own good we did it)**
+**After downloading these package, create a folder in base project called "Mappings" (It is not mandatory to create a folder called "Mappings". Just for our own good we did it)**
 
 
 **We need to map from Region to RegionDto. For this First we need to create a file called "AutoMapperProfiles" inside "Mappings" folder. Inside "AutoMapperProfiles" we will add our desired mapping model like the scrren shot given below.**
 
+**ReverseMap() is used to map vise versa.**
+
+
 ![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/3058f2de-fa21-4290-9e6e-562cdeabf8ed)
 
-**ReverseMap() is used to map vise versa.**
 
 
 
