@@ -819,6 +819,25 @@
 ![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/3058f2de-fa21-4290-9e6e-562cdeabf8ed)
 
 
+**Now we need to introduce this AutoMapperProfiles to our application. To do that we need to add in Program.cs like the way showed in ss which is given below.**
+
+![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/325f437d-de8f-49bb-b7ba-95c4b468714a)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
