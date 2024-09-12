@@ -901,7 +901,15 @@
         Update-Database
 
 
+## Adding Custom attribute:
 
+**First Need to create a Folder to store the attribute file**
+
+![image](https://github.com/user-attachments/assets/a024a4d1-4c29-42fd-a012-4755c8806d52)
+
+**After that we can remove the condition from each and every controller and use that attribute:**
+![image](https://github.com/user-attachments/assets/348d1b51-ee75-4382-ac2f-3f29492d6fdb)
+![image](https://github.com/user-attachments/assets/1e5c1936-b89e-4256-a1a5-d5e2a50da820)
 
 
 
