@@ -911,7 +911,63 @@
 ![image](https://github.com/user-attachments/assets/348d1b51-ee75-4382-ac2f-3f29492d6fdb)
 ![image](https://github.com/user-attachments/assets/1e5c1936-b89e-4256-a1a5-d5e2a50da820)
 
+## Adding Sorting, Filtering and Pagination
+
+**Controller:**
+
+        [HttpGet]
+        public async Task<IActionResult> GetAllWalk([FromQuery]string? filterOn, [FromQuery] string? filterQuery, [FromQuery] string? sorting, [FromQuery] bool? isAssending, [FromQuery] int pageNumber=1, [FromQuery] int pageSize=100)
+        {
+            var res=await _walkRepository.GetWalksAsync(filterOn,filterQuery,sorting,isAssending,pageNumber,pageSize);
+            if (res == null)
+            {
+                return NotFound();
+            }
+            return Ok(_mapper.Map<List<WalkDto>>(res));
+            
+        }
+
+**Repository Interface:**
+
+        Task<List<Walk>> GetWalksAsync(string? filterOn=null,string? filterQuery=null,string? sorting=null,bool? isAssending=true, int pageNumber=1, int pageSize=100);
 
 
 
+**Repository:**
+
+        
+        public async Task<List<Walk>> GetWalksAsync(string? filterOn=null,string? filterQuery=null,string? sorting=null,bool? isAssending=true, int pageNumber=1,int pageSize=100)
+        {
+            var walks = _dbContext.Walks.Include("Region").Include("Difficulty").AsQueryable();
+         
+            //Filtering
+            if(string.IsNullOrWhiteSpace(filterOn)==false && string.IsNullOrWhiteSpace(filterQuery)==false)
+            {
+                if(filterOn.Equals("Name",StringComparison.OrdinalIgnoreCase))
+                {
+                    walks=walks.Where(x=>x.Name.Contains(filterQuery));
+                }
+            }
+
+            //Ordering
+            if(string.IsNullOrWhiteSpace(sorting)==false)
+            {
+                if (sorting.Equals("Name", StringComparison.OrdinalIgnoreCase))
+                {
+                    walks = isAssending??true ? walks.OrderBy(x => x.Name) : walks.OrderByDescending(x => x.Name);
+                }
+                if (sorting.Equals("LengthInKm", StringComparison.OrdinalIgnoreCase))
+                {
+                    walks = isAssending ?? true ? walks.OrderBy(x => x.LengthInKm) : walks.OrderByDescending(x => x.LengthInKm);
+                }
+            }
+
+            //Pagination
+
+            var skipResult = (pageNumber - 1) * pageSize;
+
+
+            return await walks.Skip(skipResult).Take(pageSize).ToListAsync();
+            //return await _dbContext.Walks.Include("Region").Include("Difficulty").ToListAsync();
+        }
         
