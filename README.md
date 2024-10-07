@@ -970,4 +970,24 @@
             return await walks.Skip(skipResult).Take(pageSize).ToListAsync();
             //return await _dbContext.Walks.Include("Region").Include("Difficulty").ToListAsync();
         }
+
+
+
+
+
+## Authentication & Authorization:
+
+
+![image](https://github.com/user-attachments/assets/e0c1cba9-87cd-4f1a-a50a-628e6d53a6c1)
+
+![image](https://github.com/user-attachments/assets/ea149e2c-fa68-4dbc-8890-20b82588d007)
+
+**To add authentication & Authorization, we need to download some packages**
+
+* Microsoft.AspNetCore.Authentication.JwtBearer
+* Microsoft.IdentityModel.Tokens
+* System.IdentityModel.Tokens.Jwt
+* Microsoft.AspNetCore.Identity.EntityFrameworkCore
+
+
         
