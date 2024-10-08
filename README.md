@@ -989,5 +989,10 @@
 * System.IdentityModel.Tokens.Jwt
 * Microsoft.AspNetCore.Identity.EntityFrameworkCore
 
+**First Need to set configuration for jwt in appsettings.**
+![image](https://github.com/user-attachments/assets/7437dbd9-9a4b-4c3a-9ab0-9c24314265ce)
 
-        
+**Next we need to add JWT in services(Which is Program.cs file)**
+
+![image](https://github.com/user-attachments/assets/8f56d4c5-cadd-467a-a0de-59622807a1ed)
+
