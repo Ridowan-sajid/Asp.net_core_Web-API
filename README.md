@@ -1029,8 +1029,11 @@
 **After running this api or function we can see the log in command prompt.**
 
 
+**Let's see the result:**
 
+![image](https://github.com/user-attachments/assets/f97fc873-084c-4c81-8ad2-30414c1d1016)
 
+**N:B: I just sent those data by serializing regionsDomain.**
 
 
 
