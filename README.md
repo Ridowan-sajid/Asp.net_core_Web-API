@@ -1,4 +1,4 @@
-# Asp.net_core_Web-API
+ # Asp.net_core_Web-API
 **To create your first web api follow the given screen shot.**
 
 ![image](https://github.com/Ridowan-sajid/Asp.net_core_Web-API/assets/83457290/20cd90d8-6d48-4188-8f89-77d4f8826f7d)
@@ -1049,6 +1049,11 @@
 **By using Warning level we can see the error log too.[dunno why]**
         
 
+**Let's add in a real example:**
 
+![image](https://github.com/user-attachments/assets/308ac421-1aa6-41fc-94c4-6a1738fb4355)
+
+
+**In here if we get any error it will be in cmd as log.**
 
 
