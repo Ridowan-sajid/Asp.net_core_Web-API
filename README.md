@@ -1043,8 +1043,8 @@
 
 **Then we need to change the logger in function or api too(Ex.):**
 
-        logger.LogWarning(""This is a warning log);
-        logger.LogError(""This is a Error log);
+        logger.LogWarning("This is a warning log");
+        logger.LogError("This is a Error log");
 
 **By using Warning level we can see the error log too.[dunno why]**
         
