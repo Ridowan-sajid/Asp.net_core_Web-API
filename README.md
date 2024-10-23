@@ -1002,6 +1002,8 @@
 
 ## Serilog
 
+**To store log we use serilog. It is a third party logger package to track log.**
+
 **Required Package:**
 
 * Serilog
@@ -1012,5 +1014,25 @@
 **Adding Serilog as a service:**
 
 ![image](https://github.com/user-attachments/assets/57dc56b8-4f4e-411c-8695-eed3ecf2de94)
+
+
+**We can set MinimumLevel : Information, Warning, Error, Debug, Fatal etc. We will set in application as our need. Based on this we will add level in Controller function too.**
+
+**Now let's add serilog in a controller to test:**
+
+![image](https://github.com/user-attachments/assets/841493d8-3622-4ee2-85a5-ecb673917adc)
+
+**Now I can use this logger property inside our desired function from this controller.**
+
+![image](https://github.com/user-attachments/assets/8e695a0a-ad9c-461d-9a43-aa722dbbb854)
+
+**After running this api or function we can see the log in command prompt.**
+
+
+
+
+
+
+
 
 
