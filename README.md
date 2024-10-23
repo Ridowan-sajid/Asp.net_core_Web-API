@@ -1035,7 +1035,20 @@
 
 **N:B: I just sent those data by serializing regionsDomain.**
 
-**If we change the minimumLevel fromInformation to Warning, Error or anything else inside Program.cs. Then we won't see the information in cmd through logger.**
+**If we change the minimumLevel fromInformation to Warning, Error or anything else inside Program.cs. Then we won't see the information in cmd through logger from that api or function.**
+
+**If we set:**
+
+        MinimumLevel to Warning
+
+**Then we need to change the logger in function or api too(Ex.):**
+
+        logger.LogWarning(""This is a warning log);
+        logger.LogError(""This is a Error log);
+
+**By using Warning level we can see the error log too.[dunno why]**
+        
+
 
 
 
