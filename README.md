@@ -1054,7 +1054,9 @@
 ![image](https://github.com/user-attachments/assets/308ac421-1aa6-41fc-94c4-6a1738fb4355)
 
 
-**In here if we get any error it will be in cmd as log. First we send the exception and then we were sending the custom error text from try block.**
+**In here if we get any error it will be in cmd as log.**
+
+**First we send the exception and then we were sending the custom error text from try block.**
 
 
 **You did a great job now you log anything.**
