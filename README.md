@@ -1056,7 +1056,7 @@
 
 **In here if we get any error it will be in cmd as log.**
 
-**First we send the exception and then we were sending the custom error text from try block.**
+**First we send the exception and then we were sending the custom error text from try block.[logger.LogError(Exception exception, string message, params object[] args);  We can see there are an Exception parameter to accept Exception. Thats why we are able to add ex with ex.Message] **
 
 
 **You did a great job now you log anything.**
