@@ -998,3 +998,19 @@
 
 ![image](https://github.com/user-attachments/assets/d764c3bb-c1c2-4fc1-b838-f895d0726bbb)
 
+
+
+## Serilog
+
+**Required Package:**
+
+* Serilog
+* Serilog.AspNetCore
+* Serilog.Sinks.Console
+* Serilog.Sinks.File
+
+**Adding Serilog as a service:**
+
+![image](https://github.com/user-attachments/assets/57dc56b8-4f4e-411c-8695-eed3ecf2de94)
+
+
