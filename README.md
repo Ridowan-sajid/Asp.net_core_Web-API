@@ -1061,3 +1061,18 @@
 
 **You did a great job now you can log anything.**
 
+
+### Now We will log in a file:
+
+![image](https://github.com/user-attachments/assets/fe662b1e-5870-4542-90a0-4eff57266ff8)
+
+
+
+**It will go to the Logs folder and create a file called: "NzWalks_Log.txt". Here in this file we will store all log.**
+**By giving Minute as rollingInterval, we are saying that after 1 minute a new file will be created to record log. Old one will be in the folder.**
+**rollingInterval can be minute, hour, day, year, infintee etc.**
+
+**Now you are done. Nothing need to change anywhere.**
+
+
+
