@@ -1035,7 +1035,7 @@
 
 **N:B: I just sent those data by serializing regionsDomain.**
 
-
+**If we change the minimumLevel fromInformation to Warning, Error or anything else inside Program.cs. Then we won't see the information in cmd through logger.**
 
 
 
