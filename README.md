@@ -1076,3 +1076,7 @@
 
 
 
+![image](https://github.com/user-attachments/assets/ad42da85-c4eb-406c-a66b-c9b24c9b2e22)
+**Here is the output. After one minute a new file with new log has been created.**
+
+
