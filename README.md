@@ -999,6 +999,7 @@
 ![image](https://github.com/user-attachments/assets/d764c3bb-c1c2-4fc1-b838-f895d0726bbb)
 
 
+# Section 6
 
 ## Serilog
 
@@ -1157,4 +1158,10 @@
 
 **Well Done. Now its ready to use.**
 
+## Let's Learn Versioning
+
+
+![image](https://github.com/user-attachments/assets/30f6addf-aec4-4885-8d2e-5ce984a2e076)
+
+![image](https://github.com/user-attachments/assets/bdd2adea-01ae-4aa1-a6c7-85e0189bb7af)
 
