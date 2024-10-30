@@ -1080,3 +1080,81 @@
 **Here is the output. After one minute a new file with new log has been created.**
 
 
+
+
+
+## Global Exception Handling By a Middleware
+
+
+**First Need to Create a Folder called Middleware then a middleware file:**
+
+![image](https://github.com/user-attachments/assets/7cbb3bd6-93c3-46ad-82e3-d3a709e2c41f)
+
+
+**Put this code into that file:**
+
+  
+
+    ﻿using Microsoft.Extensions.Logging;
+    using System.Net;
+    
+    namespace NZWalks.API.Middlewares
+    {
+        public class ExceptionHandlerMiddleware
+        {
+            private readonly ILogger<ExceptionHandlerMiddleware> logger;
+            private readonly RequestDelegate next;
+    
+           public ExceptionHandlerMiddleware(ILogger<ExceptionHandlerMiddleware> logger,
+               RequestDelegate next)
+           {
+               this.logger = logger;
+               this.next = next;
+           }
+   
+   
+           public async Task InvokeAsync(HttpContext httpContext)
+           {
+               try
+               {
+                   await next(httpContext);
+               }
+               catch (Exception ex)
+               {
+                   var errorId = Guid.NewGuid();
+   
+                   // Log This Exception
+                   logger.LogError(ex, $"{errorId} : {ex.Message}" );
+   
+                   // Return A Custom Exrror Response
+                   httpContext.Response.StatusCode = (int)HttpStatusCode.InternalServerError;
+                   httpContext.Response.ContentType = "application/json";
+   
+                   var error = new
+                   {
+                       Id = errorId,
+                       ErrorMessage = "Something went wrong! We are looking into resolving this."
+                   };
+   
+                   await httpContext.Response.WriteAsJsonAsync(error);
+               }
+           }
+       }
+    }
+
+
+
+**Main thing is the middleware will take the HttpContext(HttpContext provides information about the request, the response, and other details(all the data) about the client-server interaction for that specific request.) and then the httpContext will go through the InvokeAsync() function. If any error occured it will go to the catch block, if not then because of next(httpContext), this middleware is effectively passing control to the next component in the pipeline. If any error occured then we are changing the httpContext response(like status code) which will effect in the response to the user**
+
+**[PipeLine example: [Request] -> [Middleware1] -> [ExceptionHandlerMiddleware] -> [Controller/Action] ]**
+
+**lastly we need to add this as service in program.cs**
+
+![image](https://github.com/user-attachments/assets/b98181be-b020-43ef-8a2e-3507c934e659)
+
+
+
+
+
+
+
