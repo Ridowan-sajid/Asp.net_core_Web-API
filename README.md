@@ -1177,15 +1177,48 @@
     Install-Package Asp.Versioning.Http
     Install-Package Asp.Versioning.Mvc.ApiExplorer
 
-**Then need to add versioning as service**
+**Then need to add versioning as service in program.cs**
 
-![image](https://github.com/user-attachments/assets/8944f945-5ae2-45e1-98fd-4160ceac7758)
+     builder.Services.AddApiVersioning(option =>
+     {
+         option.AssumeDefaultVersionWhenUnspecified = true; //This ensures if client doesn't specify an API version. The default version should be considered. 
+         option.DefaultApiVersion = new ApiVersion(1, 0); //This we set the default API version
+         option.ReportApiVersions = true; //The allow the API Version information to be reported in the client  in the response header. This will be useful for the client to understand the version of the API they are interacting with.
+         
+     })
 
 
 **Two model required for two individual version:**
 
 ![image](https://github.com/user-attachments/assets/96c735ce-e083-4a14-b339-a8d54257fc13)
 
+
+**Then created two api function in same controller**
+
+
+    [ApiVersion("1.0")] 
+    [ApiVersion("2.0")] 
+    [Route("api/v{version:apiVersion}/[Controller]")]
+    [ApiController]
+    public class TeamController: ControllerBase
+    {
+      [HttpGet("GetTeam")]
+      [MapToApiVersion("1.0")]
+      public IActionResult GetV1()
+      {
+          return Ok("V1 Get to be implemented");
+      }
+      [HttpGet("GetTeam")]
+      [MapToApiVersion("2.0")]
+      public IActionResult GetV2()
+      {
+           return Ok("V2 Get to be implemented");
+      }
+    }
+
+
+
+**All done. Now if we want to call any specific version (v2): https://localhost:7243/api/v2/controllerName**
 
 
 
