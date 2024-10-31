@@ -1193,7 +1193,7 @@
 ![image](https://github.com/user-attachments/assets/96c735ce-e083-4a14-b339-a8d54257fc13)
 
 
-**Created two api function in same controller**
+**Created two api function in same controller (We Are doing URI VERSIONING)**
 
 
     [ApiVersion("1.0")] 
