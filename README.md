@@ -1188,12 +1188,12 @@
      })
 
 
-**Two model required for two individual version:**
+**Two model required for two individual version(Optional just showing how to use two model):**
 
 ![image](https://github.com/user-attachments/assets/96c735ce-e083-4a14-b339-a8d54257fc13)
 
 
-**Then created two api function in same controller**
+**Created two api function in same controller**
 
 
     [ApiVersion("1.0")] 
