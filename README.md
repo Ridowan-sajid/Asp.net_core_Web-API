@@ -1165,3 +1165,27 @@
 
 ![image](https://github.com/user-attachments/assets/bdd2adea-01ae-4aa1-a6c7-85e0189bb7af)
 
+**Let's Versioning a test Project**
+
+
+**First we need to install a package:**
+
+    Microsoft.AspNetCore.Mvc.Versioning
+
+**Maybe thid package version is depricated. Used these ones:**
+
+    Install-Package Asp.Versioning.Http
+    Install-Package Asp.Versioning.Mvc.ApiExplorer
+
+**Then need to add versioning as service**
+
+![image](https://github.com/user-attachments/assets/8944f945-5ae2-45e1-98fd-4160ceac7758)
+
+
+**Two model required for two individual version:**
+
+![image](https://github.com/user-attachments/assets/96c735ce-e083-4a14-b339-a8d54257fc13)
+
+
+
+
