@@ -1086,6 +1086,7 @@
 
 ## Global Exception Handling By a Middleware
 
+**For recap first learn about Middleware: https://vivasoftltd.com/understanding-net-middleware/**
 
 **First Need to Create a Folder called Middleware then a middleware file:**
 
