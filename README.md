@@ -1176,13 +1176,22 @@
 
 **Then need to add versioning as service in program.cs**
 
-     builder.Services.AddApiVersioning(option =>
-     {
-         option.AssumeDefaultVersionWhenUnspecified = true; //This ensures if client doesn't specify an API version. The default version should be considered. 
-         option.DefaultApiVersion = new ApiVersion(1, 0); //This we set the default API version
-         option.ReportApiVersions = true; //The allow the API Version information to be reported in the client  in the response header. This will be useful for the client to understand the version of the API they are interacting with.
-         
-     })
+//Adding Versioning
+var apiVersioningBuilder = builder.Services.AddApiVersioning(o =>
+{
+    o.AssumeDefaultVersionWhenUnspecified = true;
+    o.DefaultApiVersion = new ApiVersion(1, 0);
+    o.ReportApiVersions = true;
+    o.ApiVersionReader = ApiVersionReader.Combine(
+        new QueryStringApiVersionReader("api-version"),
+        new HeaderApiVersionReader("X-Version"),
+        new UrlSegmentApiVersionReader());
+}).AddApiExplorer(
+    options =>
+    {
+        options.GroupNameFormat = "'v'VVV";
+        options.SubstituteApiVersionInUrl = true;
+    });
 
 
 **Two model required for two individual version(Optional just showing how to use two model):**
@@ -1213,6 +1222,11 @@
       }
     }
 
+**Important:**
+**[Route("api/v{version:apiVersion}/[Controller]")]**
+
+**In Route if we remove "v{version:apiVersion}/" then it will be converted to QueryVersioning or HeaderVersioning. Because then there will be two option for versioning Either we can specify version in query by using: ?api-version=2 or we can send in header: X-Version=2.
+Why these name because we configure these name in Program.cs.**
 
 
 **All done. Now if we want to call any specific version (v2): https://localhost:7243/api/v2/controllerName**
