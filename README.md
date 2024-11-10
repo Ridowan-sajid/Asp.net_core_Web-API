@@ -1171,11 +1171,7 @@
 
 **First we need to install a package:**
 
-    Microsoft.AspNetCore.Mvc.Versioning
-
-**Maybe thid package version is depricated. Used these ones:**
-
-    Install-Package Asp.Versioning.Http
+    Install-Package Asp.Versioning.Mvc
     Install-Package Asp.Versioning.Mvc.ApiExplorer
 
 **Then need to add versioning as service in program.cs**
