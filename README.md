@@ -1233,3 +1233,143 @@ Why these name because we configure these name in Program.cs.**
 
 **Follow this link to learn more: https://vivasoftltd.com/api-versioning-in-asp-net-core/**
 
+## Caching with Redis
+
+**Redis is commonly used to improve application performance by providing a fast, in-memory key-value data store for caching and session management.**
+
+**There are In memory caching too. But in memory caching is not centralized. Let's discuss what I am saying by comparing them**
+**In in-memory caching: Data is stored in the memory of the application server where the ASP.NET Core app is running. If we use multiple servers in a distributed system. We can't access the cache memory.**
+**Redis Data is stored in an external, centralized, in-memory key-value store. That means from any server we can access the data.**
+
+![image](https://github.com/user-attachments/assets/2f23ebc6-ec7f-40a3-b561-733d58debb37)
+
+### Implementation:
+
+**We can download redis externally or we can download it through docker, Let's download it with docker.**
+  
+       docker run --name redis-cache -p 90:6379 -d redis
+
+**Here, we create a new Docker container and run it. The --name redis-cache flag sets the name of this container to “redis-cache”.**
+**We map the host machine’s port to the Redis container’s port with the -p 90:6379 flag. Here, “6379” is the default port for Redis that is mapped to port 90 of the host machine. We can select any available port here.**
+
+
+**Need to install two package:**
+
+    Microsoft.Extensions.Caching.StackExchangeRedis
+    StackExchange.Redis
+
+**Then we need to add the redis address in appsetttings.json.**
+
+![image](https://github.com/user-attachments/assets/7720d833-3ea6-4a9c-82a5-330feb539506)
+
+           "RedisConn": "localhost:90"
+
+
+**Now we have to add as a service in program.cs**
+
+![image](https://github.com/user-attachments/assets/48b5968c-b3e0-4eda-ae4b-a67ee9349970)
+
+        builder.Services.AddStackExchangeRedisCache((e) =>
+       {
+           e.Configuration = builder.Configuration.GetConnectionString("RedisConn");
+           e.InstanceName = "redisTest";
+       });
+
+**Now create an interface and class for redis cache.**
+
+![image](https://github.com/user-attachments/assets/78f0806e-a8e1-4427-870b-d7db3c2c87bb)
+
+         using System;
+         using System.Collections.Generic;
+         using System.Linq;
+         using System.Text;
+         using System.Threading.Tasks;
+         
+         namespace ECommerce.DAL.Repository.IRepository
+         {
+             public interface IRedisCacheRepository
+             {
+                 T? GetData<T>(string key);
+                 void SetData<T>(string key, T data);
+             }
+         }
+
+
+![image](https://github.com/user-attachments/assets/d1f7365c-f420-4d75-ad66-72e900ab9fb1)
+
+            using ECommerce.DAL.Repository.IRepository;
+            using Microsoft.Extensions.Caching.Distributed;
+            using System;
+            using System.Collections.Generic;
+            using System.Linq;
+            using System.Text;
+            using System.Text.Json;
+            using System.Threading.Tasks;
+            
+            namespace ECommerce.DAL.Repository
+            {
+                public class RedisCacheRepository : IRedisCacheRepository
+                {
+                    private readonly IDistributedCache Cache;
+            
+                    public RedisCacheRepository(IDistributedCache _cache)
+                    {
+                        Cache = _cache;
+                    }
+            
+            
+                    public T? GetData<T>(string key)
+                    {
+                        var data = Cache?.GetString(key);
+                        if (data == null) { 
+                            return default(T); 
+                        }
+            
+                        return JsonSerializer.Deserialize<T>(data);
+                    }
+            
+                    public void SetData<T>(string key, T data)
+                    {
+                        var options = new DistributedCacheEntryOptions()
+                        {
+                            AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(5)
+                        };
+            
+                        Cache.SetString(key,JsonSerializer.Serialize<T>(data),options);
+                    }
+                }
+            }
+
+
+
+
+**Don't forget to add as Dependency Injection:**
+
+            builder.Services.AddScoped<IRedisCacheRepository, RedisCacheRepository>();
+
+
+**Now add those function in desired controller and use them.**
+
+![image](https://github.com/user-attachments/assets/049fbab6-12d9-4173-b24c-4229e37140ae)
+
+
+        [HttpGet]
+        public async Task<IActionResult> GetAllProduct()
+        {
+            var cache = redisCacheRepository.GetData<IEnumerable<Product>>("product");
+            if(cache != null)
+            {
+                return Ok(cache);
+            }
+            var res = await unitOfWorkRepository.productRepository.GetAll();
+            if (res == null)
+            {
+                return NotFound();
+            }
+            redisCacheRepository.SetData("product",res);
+            return Ok(res);
+
+        }
+
+**Done.**
+       
