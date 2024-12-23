@@ -1332,6 +1332,7 @@ Why these name because we configure these name in Program.cs.**
                     {
                         var options = new DistributedCacheEntryOptions()
                         {
+                            //SlidingExpiration = TimeSpan.FromMinutes(20) // Reset expiration if accessed within 20 minutes.
                             AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(5)
                         };
             
